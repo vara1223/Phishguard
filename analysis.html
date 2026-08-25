@@ -1,0 +1,342 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Risk Analysis</title><style>
+:root{
+  --bg:#020d1f;
+  --bg2:#031428;
+  --panel:#07182d;
+  --panel2:#061428;
+  --line:#173a5d;
+  --line2:#22598d;
+  --blue:#0f7bff;
+  --cyan:#31b4ff;
+  --text:#f4f8ff;
+  --muted:#a8bad0;
+  --green:#2ed081;
+  --yellow:#ffb51f;
+  --red:#ff4d5d;
+  --purple:#9a69ff;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  min-height:100vh;
+  color:var(--text);
+  background:
+    radial-gradient(circle at 72% 13%,rgba(0,95,210,.16),transparent 32%),
+    linear-gradient(180deg,#020b1a 0%,#031225 100%);
+  font-family:Inter,Segoe UI,Arial,sans-serif;
+  font-size:14px;
+}
+a{text-decoration:none;color:inherit}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.page{min-height:100vh}
+.container{width:min(1480px,calc(100% - 22px));margin:auto}
+
+.topbar{
+  height:58px;
+  background:rgba(2,12,28,.98);
+  border-bottom:1px solid #173451;
+  display:flex;
+  align-items:center;
+  position:sticky;
+  top:0;
+  z-index:50;
+  box-shadow:0 4px 18px rgba(0,0,0,.22);
+}
+.navwrap{display:flex;align-items:center;gap:16px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;white-space:nowrap;font-size:15px}
+.brand small{color:#279cff}
+.logo{
+  width:28px;height:32px;display:grid;place-items:center;
+  clip-path:polygon(50% 0,94% 14%,90% 67%,50% 100%,10% 67%,6% 14%);
+  background:linear-gradient(145deg,#4ccaff,#0879ff 45%,#0044aa);
+  border:1px solid #9ee9ff;
+  filter:drop-shadow(0 0 7px rgba(0,132,255,.75));
+  color:white;font-weight:900;font-size:12px
+}
+.nav{display:flex;align-items:center;gap:4px;margin:auto}
+.nav a{padding:10px 11px;border-radius:6px;color:#d6e3f1;font-size:11px;font-weight:600}
+.nav a:hover,.nav a.active{
+  color:white;background:#0a3b80;
+  box-shadow:0 0 14px rgba(0,113,255,.24);
+}
+.header-actions{display:flex;align-items:center;gap:7px}
+.header-btn{
+  height:34px;padding:0 14px;border-radius:7px;border:1px solid #244667;
+  background:#07162a;color:#edf6ff;font-size:11px
+}
+.header-btn.primary{background:#0b75f4;border-color:#1788ff;box-shadow:0 0 13px rgba(0,119,255,.35)}
+.icon-btn{width:34px;padding:0;border-color:transparent;background:transparent}
+.menu-btn{display:none;margin-left:auto}
+
+.main{padding-bottom:24px}
+.hero{
+  display:grid;
+  grid-template-columns:1.05fr .95fr;
+  align-items:center;
+  min-height:355px;
+  padding:24px 18px 10px;
+}
+.eyebrow{
+  display:inline-flex;align-items:center;
+  padding:6px 10px;border:1px solid #1b3d60;border-radius:16px;
+  background:#061428;color:#bed0e4;font-size:10px
+}
+.hero h1{font-size:38px;line-height:1.08;margin:13px 0 11px;letter-spacing:-.8px}
+.hero h1 span{display:block;color:#2aa7ff}
+.lead{color:var(--muted);line-height:1.55;font-size:12px}
+.hero .lead{max-width:610px}
+.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.btn{
+  min-height:38px;padding:0 16px;border-radius:7px;border:1px solid #295071;
+  background:#07182d;color:#f2f7ff;font-weight:700;font-size:11px;
+  display:inline-flex;align-items:center;justify-content:center;gap:7px
+}
+.btn.primary{background:linear-gradient(180deg,#1887ff,#0870ec);border-color:#168bff;box-shadow:0 0 16px rgba(0,116,255,.35)}
+.btn.white{background:#f5f9ff;color:#0c2239;border-color:#d9e9f8}
+.btn.red{border-color:#9e3340;color:#ff7a84;background:#1b0c14}
+.btn.green{border-color:#287a5b;color:#91efc3;background:#0b241d}
+.btn.purple{border-color:#6846a7;color:#c4a8ff;background:#150f25}
+
+.hero-art{position:relative;min-height:300px;display:grid;place-items:center}
+.world-map{
+  position:absolute;inset:32px 30px 62px;
+  opacity:.33;
+  background:
+    radial-gradient(circle at 18% 34%,#0b74c8 0 2px,transparent 3px),
+    radial-gradient(circle at 28% 22%,#0b74c8 0 2px,transparent 3px),
+    radial-gradient(circle at 45% 38%,#0b74c8 0 2px,transparent 3px),
+    radial-gradient(circle at 65% 25%,#0b74c8 0 2px,transparent 3px),
+    radial-gradient(circle at 78% 45%,#0b74c8 0 2px,transparent 3px);
+}
+.world-map:after{
+  content:"";position:absolute;inset:10px;
+  border:1px dashed rgba(23,121,207,.22);
+  border-radius:50%;
+}
+.orbit{position:absolute;border:1px solid rgba(47,155,255,.45);border-radius:50%}
+.orbit.o1{width:410px;height:92px;transform:rotate(-8deg)}
+.orbit.o2{width:335px;height:66px;transform:rotate(8deg)}
+.shield-wrap{position:relative;z-index:2}
+.shield{
+  width:188px;height:230px;display:grid;place-items:center;
+  clip-path:polygon(50% 0,92% 14%,88% 65%,50% 100%,12% 65%,8% 14%);
+  background:linear-gradient(145deg,#86ddff,#1696ff 38%,#034cb8 72%,#012d79);
+  filter:drop-shadow(0 0 24px rgba(0,126,255,.72));
+}
+.shield:before{
+  content:"";width:142px;height:178px;clip-path:inherit;
+  background:linear-gradient(145deg,#0b356b,#041a3f 70%);
+  border:3px solid #72d4ff;
+}
+.lock{
+  position:absolute;width:66px;height:58px;border-radius:10px;
+  background:linear-gradient(180deg,#8de5ff,#41b9ff);
+  border:3px solid #d4f8ff;
+  display:grid;place-items:center;color:#034a99;font-size:24px;font-weight:900
+}
+.lock:before{
+  content:"";position:absolute;top:-42px;width:42px;height:48px;
+  border:8px solid #a9edff;border-bottom:0;border-radius:24px 24px 0 0;
+}
+.platform{
+  position:absolute;bottom:28px;width:250px;height:34px;border-radius:50%;
+  background:radial-gradient(ellipse,#188cff 0,#064483 30%,transparent 70%);
+  border:1px solid #076ece;box-shadow:0 0 25px #006dd9
+}
+
+.feature-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:0 18px 10px}
+.panel,.feature-card{
+  background:linear-gradient(145deg,rgba(7,24,45,.98),rgba(4,15,31,.98));
+  border:1px solid #1b3b5c;border-radius:9px;
+  box-shadow:inset 0 0 26px rgba(0,95,190,.04)
+}
+.feature-card{padding:14px;display:flex;gap:11px;min-height:92px}
+.feature-icon{
+  width:38px;height:38px;border-radius:8px;background:#0b5db8;
+  display:grid;place-items:center;color:#68cfff;font-weight:900
+}
+.feature-card h3{font-size:12px;margin:2px 0 4px}
+.feature-card p{font-size:10px;color:var(--muted);margin:0;line-height:1.45}
+.quote{margin:0 18px;padding:14px 17px;display:flex;gap:14px;align-items:center}
+.quote-mark{font-size:42px;color:#1886ff;line-height:1}
+.quote strong{font-size:12px}
+.quote small{display:block;color:#278fff;margin-top:5px}
+
+.page-head{padding:22px 10px 12px}
+.page-head h1{font-size:27px;margin:0 0 4px}
+.page-head p{margin:0}
+
+.panel{padding:15px}
+.panel h2{font-size:16px;margin:0 0 10px}
+.panel h3{font-size:12px;margin:0 0 8px}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+
+.input-row{
+  height:42px;border:1px solid #285071;border-radius:7px;
+  background:#06182d;display:flex;align-items:center;gap:9px;padding:0 12px
+}
+.input-row input{width:100%;background:transparent;border:0;outline:0;color:white}
+.input-row span{font-size:10px;color:#8fcfff}
+.actions-row{display:flex;gap:8px;flex-wrap:wrap;margin:11px 0}
+.samples{display:flex;gap:6px;flex-wrap:wrap}
+.sample{
+  padding:6px 10px;border:1px solid #245a8d;border-radius:15px;
+  background:#06172b;color:#c2d8ee;font-size:10px
+}
+.result{display:none;padding:11px;border-radius:7px;margin:10px 0;font-size:11px}
+.result.show{display:block}
+.result.safe{background:#08271e;border:1px solid #257b5a;color:#a3edca}
+.result.risky{background:#291018;border:1px solid #963542;color:#ffbdc3}
+
+.table-wrap{overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:10px}
+th,td{padding:9px 8px;border-bottom:1px solid #163552;text-align:left;white-space:nowrap}
+th{color:#b8cbe0;background:#081a31}
+.status{display:inline-block;padding:4px 7px;border-radius:4px;font-size:9px}
+.safe-tag{background:#0c6547;color:#9cf0c8}
+.high-tag{background:#861f2c;color:#ffd2d6}
+.medium-tag{background:#725508;color:#ffe19a}
+.suspicious-tag{background:#60450a;color:#ffda79}
+
+.kpi{padding:13px;display:flex;align-items:center;gap:10px}
+.kpi-icon{width:37px;height:37px;border-radius:8px;display:grid;place-items:center;font-weight:800}
+.kpi .value{font-size:22px;font-weight:800;line-height:1}
+.kpi small{display:block;margin-top:5px;color:var(--muted);font-size:9px}
+.cyan{background:#0b5ba9;color:#67d3ff}.green{background:#0d5e45;color:#73e9b4}.orange{background:#745007;color:#ffd378}.redbg{background:#742332;color:#ff9da6}.purplebg{background:#4c347e;color:#d4c1ff}
+
+.chart{height:215px}
+.chart svg{width:100%;height:170px}
+.legend{display:flex;gap:12px;font-size:9px;color:var(--muted)}
+.progress{height:7px;background:#16334d;border-radius:8px;overflow:hidden}
+.progress span{display:block;height:100%;background:linear-gradient(90deg,#ff4d5b,#ffb51f,#31c980)}
+
+.report-toolbar{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.control{
+  min-height:34px;border:1px solid #274c6e;border-radius:6px;
+  background:#06182d;color:white;padding:0 10px;font-size:10px
+}
+textarea.control{padding-top:10px}
+.contact-grid{display:grid;grid-template-columns:.7fr 1.3fr;gap:14px}
+.contact-list{display:grid;gap:9px}
+.contact-item{display:flex;gap:10px;align-items:flex-start}
+.contact-item .feature-icon{width:31px;height:31px;font-size:10px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.form-grid .full{grid-column:1/-1}
+textarea.control{width:100%;min-height:128px;resize:vertical}
+
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:center}
+.about-list{display:grid;gap:10px}
+.about-item{display:flex;gap:10px}
+.about-item h3{margin:0 0 3px;font-size:11px}
+.about-item p{margin:0;color:var(--muted);font-size:10px}
+
+.auth-main{
+  min-height:calc(100vh - 58px);
+  display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:22px;
+  width:min(980px,94%);margin:auto;padding:18px 0
+}
+.auth-box{max-width:390px;width:100%;margin:auto}
+.auth-box h1{font-size:24px;margin:0 0 4px}
+.auth-box label{display:block;margin:10px 0 5px;font-size:10px}
+.auth-box input{
+  width:100%;height:38px;border:1px solid #285071;border-radius:6px;
+  background:#06182d;color:white;padding:0 10px
+}
+.auth-box .btn{width:100%;margin-top:13px}
+.auth-art .shield{width:180px;height:225px}
+.auth-art{display:grid;place-items:center;min-height:360px;position:relative}
+
+.risk-layout{display:grid;grid-template-columns:225px 1fr;gap:12px}
+.gauge{
+  width:150px;height:150px;border-radius:50%;
+  background:conic-gradient(var(--red) 0 62%,var(--yellow) 62% 85%,#17344f 85%);
+  display:grid;place-items:center;margin:8px auto 14px
+}
+.gauge:before{content:"";width:106px;height:106px;border-radius:50%;background:#06172c}
+.gauge-text{position:absolute;text-align:center}
+.gauge-text b{display:block;font-size:26px}
+.findings{font-size:10px;color:var(--muted);line-height:1.7}
+
+.footer{border-top:1px solid #173654;background:#031124;margin-top:22px}
+.footer-grid{display:grid;grid-template-columns:1.2fr repeat(3,1fr);gap:30px;padding:23px 18px}
+.footer h4{margin:0 0 7px;font-size:11px}
+.footer a{display:block;color:#aebfd1;font-size:10px;margin:5px 0}
+.footer p{font-size:10px}
+.footer-bottom{border-top:1px solid #173654;padding:10px 18px;color:#95aabd;font-size:9px;display:flex;justify-content:space-between}
+
+@media(max-width:1100px){
+  .nav a{padding:9px 8px;font-size:10px}
+  .hero h1{font-size:34px}
+}
+@media(max-width:920px){
+  .nav{display:none;position:absolute;left:0;right:0;top:58px;padding:10px;background:#031126;flex-direction:column;align-items:stretch}
+  .nav.open{display:flex}.header-actions{display:none}.menu-btn{display:block}
+  .hero,.about-grid,.auth-main{grid-template-columns:1fr}
+  .grid-4,.feature-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:680px){
+  .grid-2,.grid-3,.grid-4,.feature-grid,.contact-grid,.risk-layout,.form-grid,.footer-grid{grid-template-columns:1fr}
+  .hero{padding-left:4px;padding-right:4px}.hero h1{font-size:30px}
+  .quote,.feature-grid{margin-left:0;margin-right:0}
+  .footer-bottom{flex-direction:column;gap:5px}
+}
+</style></head><body><div class="page">
+<header class="topbar">
+  <div class="container navwrap">
+    <a class="brand" href="index.html"><span class="logo">S</span><span>PhishGuard AI <small>v2.4</small></span></a>
+    <nav class="nav" id="nav">
+      <a href="index.html">Home</a>
+      <a href="scanner.html">URL Scanner</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="reports.html">Reports</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <button class="header-btn icon-btn">◐</button>
+      <a class="header-btn" href="login.html">Login</a>
+      <a class="header-btn primary" href="register.html">Register</a>
+    </div>
+    <button class="header-btn menu-btn" id="menuBtn">Menu</button>
+  </div>
+</header>
+
+<main class="main container">
+<section class="page-head"><h1>Risk Analysis Report</h1><p class="lead">Detailed security analysis of the selected URL.</p></section>
+<section class="risk-layout">
+<div class="panel">
+<div class="gauge"><div class="gauge-text"><b>85</b><span>/100</span><div style="color:#ff4d5d;font-weight:800">High Risk</div></div></div>
+<div class="result show risky">Threat Level: High</div>
+<div class="result show safe">AI Prediction: This URL is Malicious</div>
+</div>
+<div>
+<section class="grid-3">
+<div class="panel"><h3>SSL Analysis</h3><p class="lead">Invalid certificate / Expired / Self-signed</p></div>
+<div class="panel"><h3>WHOIS Information</h3><p class="lead">Domain age: 45 days</p></div>
+<div class="panel"><h3>DNS Analysis</h3><p class="lead">Suspicious DNS and multiple IPs</p></div>
+<div class="panel"><h3>Lexical Analysis</h3><p class="lead">Threatening keywords detected</p></div>
+<div class="panel"><h3>URL Reputation</h3><p class="lead">Blocklisted by multiple engines</p></div>
+<div class="panel"><h3>Recommendations</h3><p class="lead">Do not visit this URL. Block and report.</p></div>
+</section>
+<section class="panel" style="margin-top:10px"><h3>Detailed Findings</h3><ul class="findings"><li>Domain is recently registered and has low trust.</li><li>SSL certificate is invalid or expired.</li><li>URL is blacklisted by multiple threat intelligence sources.</li><li>Suspicious pattern detected in URL structure.</li></ul><h3>Confidence Score: 92.4%</h3><div class="progress"><span style="width:92.4%"></span></div></section>
+</div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="container footer-grid">
+    <div>
+      <div class="brand"><span class="logo">S</span><span>PhishGuard AI <small>v2.4</small></span></div>
+      <p class="lead">Enterprise-grade AI cyber threat platform for real-time URL classification, WHOIS lookup, DNS intelligence and SSL validation.</p>
+    </div>
+    <div><h4>Navigation</h4><a href="index.html">Home</a><a href="scanner.html">URL Scanner</a><a href="dashboard.html">Dashboard</a><a href="reports.html">Reports</a><a href="about.html">About</a><a href="contact.html">Contact</a></div>
+    <div><h4>Security Platform</h4><a href="scanner.html">AI Threat Detection</a><a href="analysis.html">Domain Intelligence</a><a href="analysis.html">SSL Validation</a><a href="analysis.html">WHOIS Lookup</a><a href="analysis.html">DNS Analysis</a></div>
+    <div><h4>Connect</h4><a href="#">support@phishguard.ai</a><a href="#">github.com/phishguard-ai</a><a href="#">linkedin.com/company/phishguard-ai</a><a href="#">twitter.com/phishguard_ai</a></div>
+  </div>
+  <div class="container footer-bottom"><span>© 2026 PhishGuard AI. All rights reserved.</span><span>Made for a safer web.</span></div>
+</footer>
+</div><script type="module" src="app.js"></script></body></html>

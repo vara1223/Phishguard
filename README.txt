@@ -1,0 +1,1 @@
+Open index.html. Every page contains its own embedded CSS, so colors and formatting work even when opened directly from your laptop. Use Ctrl+0 to set browser zoom to 100%.
